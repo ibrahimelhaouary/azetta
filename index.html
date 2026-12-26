@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>أزطا ⴰⵣⵟⵟⴰ: لعبة لاكتشاف التراث</title>
+<meta name="claude:search" content="صفحة تقديمية لمشروع لعبة أزطا حول التراث الأمازيغي المغربي. يضغط الزائر على مراحل النسيج ليرى تجربة اللعب. منسج بخيوط ملونة وتصميم عربي.">
+<link href="https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@600&family=Noto+Naskh+Arabic:wght@400;700&family=Noto+Sans+Tifinagh&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#f7f8f6;--ink:#1d2340;--red:#a52a3a;--blue:#27408b;--gold:#c98a12;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#151a30;--ink:#eef0ea;--red:#e66a76;--blue:#8ea6f0;--gold:#e9ad3c}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#151a30;--ink:#eef0ea;--red:#e66a76;--blue:#8ea6f0;--gold:#e9ad3c}
+body{margin:0;background:var(--bg);color:var(--ink);font:1.05rem/1.9 "Noto Naskh Arabic",serif}
+main{max-width:40rem;margin:auto;padding:1.5rem 1.2rem 3rem}
+h1,h2{font-family:"Reem Kufi",sans-serif;line-height:1.4}
+h1{font-size:3.6rem;margin:0;color:var(--red)}
+h1 span{display:block;font:1.6rem "Noto Sans Tifinagh",sans-serif;color:var(--blue)}
+h2{font-size:1.45rem;margin:2.5rem 0 .5rem}
+.fringe{height:14px;background:repeating-linear-gradient(90deg,var(--ink) 0 2px,transparent 2px 9px)}
+.loom{border-block:6px solid var(--ink);display:grid;gap:4px;padding:8px 0}
+.loom button{font:700 1.05rem "Noto Naskh Arabic",serif;color:var(--bg);border:0;padding:.8rem;cursor:pointer;background:var(--c);opacity:.55}
+.loom button[aria-pressed="true"]{opacity:1}
+button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+#out{min-height:5.8rem}
+a{color:var(--blue)}
+</style>
+</head>
+<body>
+<main>
+<h1>أزطا<span>ⴰⵣⵟⵟⴰ</span></h1>
+<p>لعبة استكشاف وحكي: زربية ناقصة، ولا تكتمل إلا حين تسافر وتنصت وتتعلم.</p>
+<div class="fringe" aria-hidden="true"></div>
+
+<h2>انسج رحلتك</h2>
+<p>اضغط على مرحلة لترى ما يفعله اللاعب.</p>
+<div class="loom">
+<button style="--c:var(--ink)" aria-pressed="true" data-t="يجمع الصوف وهو يتعرف على المنطقة وأسماء الأشياء بالأمازيغية.">الصوف</button>
+<button style="--c:var(--red)" aria-pressed="false" data-t="يحل ألغاز الألوان بمواد الصباغة، ويقرأ كلمات بحروف تيفيناغ.">الصباغة</button>
+<button style="--c:var(--blue)" aria-pressed="false" data-t="يركّب خيوط المنسج بعد الإنصات إلى حكاية يرويها أهل المنطقة.">المنسج</button>
+<button style="--c:var(--gold)" aria-pressed="false" data-t="يمسح رمز QR في التعاونية أو المتحف، فيظهر جزء جديد من الزربية بالواقع المعزز.">الزيارة</button>
+</div>
+<p id="out" aria-live="polite">يجمع الصوف وهو يتعرف على المنطقة وأسماء الأشياء بالأمازيغية.</p>
+
+<h2>البداية من مرموشة</h2>
+<p>نقترح نموذجا أوليا حول زربية مرموشة بالأطلس المتوسط، ثم نوسّعه إلى مناطق أخرى.</p>
+
+<h2>أمانة المحتوى</h2>
+<p>لا ننسب معنى إلى أي رمز دون توثيقه لدى النساجات، بموافقتهن وبمقابل عن مساهمتهن.</p>
+
+<h2>ما سننجزه</h2>
+<p>نموذج أولي لمنطقة واحدة، ثم اختباره ميدانيا، ثم تحسينه قبل التوسع. والمشروع اليوم في مرحلة الفكرة.</p>
+
+<h2>صاحب الفكرة</h2>
+<p>إبراهيم، طالب بالمدرسة العليا للأساتذة بالرباط، متخصص في اللغة والأدب الأمازيغيين. ونبحث عن شركاء في تطوير الألعاب.</p>
+</main>
+<script>
+const b=[...document.querySelectorAll('.loom button')];
+b.forEach(x=>x.onclick=()=>{b.forEach(y=>y.setAttribute('aria-pressed',y===x));document.getElementById('out').textContent=x.dataset.t});
+</script>
+</body>
+</html>
